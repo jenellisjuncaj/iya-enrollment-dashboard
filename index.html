@@ -1353,7 +1353,8 @@
         box-shadow: none;
       }
     }
-  </style>
+  .trend-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}.trend-tools span{font-size:14px;color:var(--muted)}#enrollmentTrendPanel .chart-wrap{overflow:auto;max-width:100%}#trendChart{max-width:none}#trendChart circle:focus{outline:none;stroke:#111;stroke-width:3}#enrollmentTrendDialog{width:96vw;max-width:1800px;max-height:94vh;border:1px solid #cdbfac;border-radius:14px;padding:22px;background:#fffdf8;color:#273220}#enrollmentTrendDialog::backdrop{background:#18202bc9}.trend-dialog-head{display:flex;justify-content:space-between;gap:18px;align-items:center}#enrollmentTrendDialog #expandEnrollmentTrend{display:none}#enrollmentTrendDialog .chart-wrap{max-height:68vh}#enrollmentTrendDialog .chart-panel{padding:12px}#enrollmentTrendDialog h2{font-size:24px}
+#expandEnrollmentTrend,#closeEnrollmentTrend{padding:10px 18px;border:1px solid #d6b6a4;border-radius:24px;background:#faf6ef;color:#990000;font:700 14px system-ui;cursor:pointer}#expandEnrollmentTrend:focus-visible,#closeEnrollmentTrend:focus-visible{outline:3px solid #b58b26;outline-offset:3px}</style>
 </head>
 <body>
   <header>
@@ -1593,7 +1594,7 @@
         </div>
       </summary>
       <div class="collapsible-content">
-        <div class="chart-panel">
+        <div class="chart-panel" id="enrollmentTrendPanel"><div class="trend-tools"><button type="button" id="expandEnrollmentTrend">⛶ Expand chart</button><span>Scroll horizontally for more reports. Hover over points for full timestamps and counts.</span></div>
           <div class="chart-wrap">
             <svg class="trend-chart" id="trendChart" role="img" aria-labelledby="chartTitle"></svg>
           </div>
@@ -2575,6 +2576,8 @@
       return labels[program] || program;
     }
 
+    function trendEscape(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+    function trendShortDate(s){const m=String(s).match(/(\d{1,2}\/\d{1,2})\/\d{4},?\s*(\d{1,2}:\d{2})(?::\d{2})?\s*(AM|PM)/i);return trendEscape(m?m[1]+' '+m[2]+' '+m[3]:s)}
     function renderTrendChart() {
       const svg = document.getElementById("trendChart");
       const legend = document.getElementById("chartLegend");
@@ -2593,15 +2596,16 @@
           .reduce((sum, item) => sum + item[period.key], 0))
       }));
 
-      const width = 900;
-      const height = 340;
-      const pad = { top: 28, right: 34, bottom: 54, left: 64 };
+      const width = Math.max(1000, periods.length * 115 + 110);
+      const height = 440;
+      const pad = { top: 44, right: 65, bottom: 88, left: 70 };
       const maxValue = Math.max(10, ...totals.flatMap(item => item.values));
-      const x = index => pad.left + index * ((width - pad.left - pad.right) / (periods.length - 1));
+      const x = index => pad.left + index * ((width - pad.left - pad.right) / Math.max(1, periods.length - 1));
       const y = value => height - pad.bottom - (value / maxValue) * (height - pad.top - pad.bottom);
       const gridValues = [0, 0.25, 0.5, 0.75, 1].map(step => Math.round(maxValue * step));
 
       svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+      svg.style.width = width + "px"; svg.style.minWidth = width + "px"; svg.style.height = height + "px";
       svg.innerHTML = `
         ${gridValues.map(value => `
           <line class="chart-grid" x1="${pad.left}" y1="${y(value)}" x2="${width - pad.right}" y2="${y(value)}"></line>
@@ -2610,14 +2614,14 @@
         <line class="chart-axis" x1="${pad.left}" y1="${height - pad.bottom}" x2="${width - pad.right}" y2="${height - pad.bottom}"></line>
         <line class="chart-axis" x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${height - pad.bottom}"></line>
         ${periods.map((period, index) => `
-          <text class="chart-label" x="${x(index)}" y="${height - 20}" text-anchor="middle">${period.label}</text>
+          <text class="chart-label" x="${x(index)}" y="${height - 30}" text-anchor="middle">${trendShortDate(period.label)}</text>
         `).join("")}
         ${totals.map(series => {
           const points = series.values.map((value, index) => `${x(index)},${y(value)}`).join(" ");
           return `
             <polyline points="${points}" fill="none" stroke="${programColor(series.program)}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"></polyline>
             ${series.values.map((value, index) => `
-              <circle cx="${x(index)}" cy="${y(value)}" r="6" fill="${programColor(series.program)}"></circle>
+              <circle tabindex="0" aria-label="${trendEscape(series.program + ": " + value + " enrollments; " + periods[index].label)}" cx="${x(index)}" cy="${y(value)}" r="6" fill="${programColor(series.program)}"><title>${trendEscape(series.program + ": " + value + " enrollments; " + periods[index].label)}</title></circle>
               <text class="chart-value" x="${x(index)}" y="${y(value) - 10}" text-anchor="middle">${value}</text>
             `).join("")}
           `;
@@ -2873,6 +2877,9 @@
 
     init();
   </script>
-</body>
+<dialog id="enrollmentTrendDialog" aria-labelledby="expandedTrendTitle"><div class="trend-dialog-head"><h2 id="expandedTrendTitle">Enrollment Trend Chart</h2><button type="button" id="closeEnrollmentTrend">Close chart ✕</button></div><p id="expandedTrendScope"></p><div id="expandedTrendContent"></div></dialog>
+<script>
+(function(){const panel=document.getElementById('enrollmentTrendPanel'),home=document.createComment('trend chart position'),dialog=document.getElementById('enrollmentTrendDialog'),open=document.getElementById('expandEnrollmentTrend');panel.before(home);open.onclick=()=>{document.getElementById('expandedTrendScope').textContent='Program: '+document.getElementById('programFilter').selectedOptions[0].textContent;document.getElementById('expandedTrendContent').append(panel);dialog.showModal();document.getElementById('closeEnrollmentTrend').focus()};document.getElementById('closeEnrollmentTrend').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{home.after(panel);open.focus()})})();
+</script></body>
 </html>
 <script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="9ba97f28-0a27-4e86-be49-e2d9ad2efae8" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiOWJhOTdmMjgtMGEyNy00ZTg2LWJlNDktZTJkOWFkMmVmYWU4IiwiYWNjb3VudF9pZCI6IjZhNTZiNjA0ZjIwYzA2NzY4YWFkYzA3NCIsImRlcGxveV9pZCI6IjZiMDA4ZThiNjdkZGZlMTBlNDM4ZWM4YSIsImlzcyI6Im5ldGxpZnkifQ.jlmtIHZ0PO7p0_PBLT9z7HZv8IZWcHEemixtbUD1RkY"></script>
