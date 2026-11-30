@@ -1841,15 +1841,16 @@
 
       const cards = [
         { name: "Overall Utilization", value: `${totalCapacity ? Math.round((totalEnrollment / totalCapacity) * 100) : 0}%`, detail: "enrolled seats vs. total capacity" },
-                { name: "Student Credit Hours", value: sections.reduce((sum, item) => sum + (item.enrolled * (window.sectionCredits[item.section] || 0)), 0), detail: "excludes variable-unit sections" },
+                { name: "Student Credit Hours", value: sections.reduce((sum, item) => sum + (item.enrolled * (window.sectionCredits[item.section] || 0)), 0), detail: "fixed-unit sections only; excludes variable or unknown units" },
         { name: "Sections", value: sections.length, detail: "tracked sections" },
         { name: "Enrollment", value: totalEnrollment, detail: `${totalCapacity} total seats` },
+        { name: "Total Available Seats", value: sections.reduce((sum, item) => sum + Math.max(item.capacity - item.enrolled, 0), 0), detail: "Remaining open seats in selected program(s)" },
         { name: "Full", value: full, detail: "at capacity" },
         { name: "Near Capacity", value: near, detail: `${dashboardData.nearThreshold}% or higher` },
         { name: "Healthy", value: healthy, detail: `${dashboardData.lowThreshold}-${dashboardData.nearThreshold - 1}% full` },
         { name: "Low", value: low, detail: `below ${dashboardData.lowThreshold}%` },
         { name: "Sections With Waitlists", value: sectionsWithWaitlists, detail: "active waitlists" },
-        { name: "Waitlisted Students", value: waitlistedStudents, detail: "unduplicated demand" },
+        { name: "Waitlisted Students", value: waitlistedStudents, detail: "section waitlist entries; students may appear more than once" },
         { name: "Net Change", value: netChange >= 0 ? `+${netChange}` : netChange, detail: dashboardData.netChangeLabel || "from latest update" }
       ];
 
@@ -2874,3 +2875,4 @@
   </script>
 </body>
 </html>
+<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="9ba97f28-0a27-4e86-be49-e2d9ad2efae8" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiOWJhOTdmMjgtMGEyNy00ZTg2LWJlNDktZTJkOWFkMmVmYWU4IiwiYWNjb3VudF9pZCI6IjZhNTZiNjA0ZjIwYzA2NzY4YWFkYzA3NCIsImRlcGxveV9pZCI6IjZiMDA4ZThiNjdkZGZlMTBlNDM4ZWM4YSIsImlzcyI6Im5ldGxpZnkifQ.jlmtIHZ0PO7p0_PBLT9z7HZv8IZWcHEemixtbUD1RkY"></script>
