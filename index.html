@@ -2397,15 +2397,15 @@
     function renderCapacityCards() {
       const sections = metricSections(filteredSections());
       const groups = [
-        { title: "Full", className: "full", items: sections.filter(item => statusFor(item).className === "full") },
-        { title: "Near Capacity", className: "near", items: sections.filter(item => statusFor(item).className === "near") },
-        { title: "Healthy", className: "healthy", items: sections.filter(item => statusFor(item).className === "healthy") },
-        { title: "Low Enrollment", className: "low", items: sections.filter(item => statusFor(item).className === "low") }
+        { title: "Full", className: "full", items: sections.filter(item => statusFor(item).className === "full").sort((a, b) => Number(a.enrolled) - Number(b.enrolled) || String(a.course).localeCompare(String(b.course), undefined, {numeric:true}) || String(a.section).localeCompare(String(b.section))) },
+        { title: "Near Capacity", className: "near", items: sections.filter(item => statusFor(item).className === "near").sort((a, b) => Number(a.enrolled) - Number(b.enrolled) || String(a.course).localeCompare(String(b.course), undefined, {numeric:true}) || String(a.section).localeCompare(String(b.section))) },
+        { title: "Healthy", className: "healthy", items: sections.filter(item => statusFor(item).className === "healthy").sort((a, b) => Number(a.enrolled) - Number(b.enrolled) || String(a.course).localeCompare(String(b.course), undefined, {numeric:true}) || String(a.section).localeCompare(String(b.section))) },
+        { title: "Low Enrollment", className: "low", items: sections.filter(item => statusFor(item).className === "low").sort((a, b) => Number(a.enrolled) - Number(b.enrolled) || String(a.course).localeCompare(String(b.course), undefined, {numeric:true}) || String(a.section).localeCompare(String(b.section))) }
       ];
 
       document.getElementById("capacityCards").innerHTML = groups.map(group => `
         <article class="status-card">
-          <h3>${badge({ label: group.title, className: group.className })}</h3>
+          <h3>${badge({ label: group.title, className: group.className })}</h3><p style="font-size:13px;color:var(--muted)">Sorted by enrolled students, lowest first.</p>
           <ul class="course-list">
             ${group.items.map(item => `
               <li>
