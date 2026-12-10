@@ -1354,7 +1354,52 @@
       }
     }
   .trend-tools{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px}.trend-tools span{font-size:14px;color:var(--muted)}#enrollmentTrendPanel .chart-wrap{overflow:auto;max-width:100%}#trendChart{max-width:none}#trendChart circle:focus{outline:none;stroke:#111;stroke-width:3}#enrollmentTrendDialog{width:96vw;max-width:1800px;max-height:94vh;border:1px solid #cdbfac;border-radius:14px;padding:22px;background:#fffdf8;color:#273220}#enrollmentTrendDialog::backdrop{background:#18202bc9}.trend-dialog-head{display:flex;justify-content:space-between;gap:18px;align-items:center}#enrollmentTrendDialog #expandEnrollmentTrend{display:none}#enrollmentTrendDialog .chart-wrap{max-height:68vh}#enrollmentTrendDialog .chart-panel{padding:12px}#enrollmentTrendDialog h2{font-size:24px}
-#expandEnrollmentTrend,#closeEnrollmentTrend{padding:10px 18px;border:1px solid #d6b6a4;border-radius:24px;background:#faf6ef;color:#990000;font:700 14px system-ui;cursor:pointer}#expandEnrollmentTrend:focus-visible,#closeEnrollmentTrend:focus-visible{outline:3px solid #b58b26;outline-offset:3px}</style>
+#expandEnrollmentTrend,#closeEnrollmentTrend{padding:10px 18px;border:1px solid #d6b6a4;border-radius:24px;background:#faf6ef;color:#990000;font:700 14px system-ui;cursor:pointer}#expandEnrollmentTrend:focus-visible,#closeEnrollmentTrend:focus-visible{outline:3px solid #b58b26;outline-offset:3px}.faculty-units-panel{padding:20px;background:var(--paper,#fffdf8);border:1px solid var(--line,#ddd);border-radius:16px}
+.faculty-unit-item{border:1px solid #d9d1c5;border-radius:12px;margin:10px 0;background:#fff;overflow:hidden}
+.faculty-unit-item>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;cursor:pointer;list-style:none}
+.faculty-unit-item>summary::before{content:'+';font-size:1.3rem;color:#990000}
+.faculty-unit-item[open]>summary::before{content:'−'}
+.faculty-unit-name{flex:1;font-weight:750;font-size:1.05rem}.faculty-unit-totals{font-size:.92rem;text-align:right}.faculty-unit-body{padding:0 20px 20px}.faculty-unit-body table{width:100%;min-width:760px}.faculty-unit-body th,.faculty-unit-body td{padding:12px;text-align:left;border-bottom:1px solid #e7e0d6}.faculty-unit-body tfoot{font-weight:750;background:#f5f1e9}.faculty-unit-note{font-size:.86rem;color:#5f6058;margin:6px 0}.faculty-unit-tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:14px 0}.faculty-unit-tools input{padding:10px 12px;max-width:100%;width:320px;border:1px solid #ccc;border-radius:6px}
+@media(max-width:650px){.faculty-unit-item>summary{flex-wrap:wrap;padding:14px}.faculty-unit-totals{width:100%;text-align:left;margin-left:24px}.faculty-unit-body{padding:0 8px 12px}}
+
+.faculty-unit-item>summary{flex-wrap:wrap}
+.faculty-metric-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;margin:4px 0 0 24px}
+.faculty-metric-grid>div{background:#f5f1e9;border-radius:8px;padding:10px 14px}
+.faculty-metric-grid span{display:block;font-size:.78rem;color:#5f6058;line-height:1.4}
+.faculty-metric-grid strong{display:block;font-size:1.2rem;margin-top:3px;color:#283222}
+.faculty-unit-body table{min-width:1200px}
+@media(max-width:650px){.faculty-metric-grid{grid-template-columns:1fr;margin-left:0}.faculty-unit-name{min-width:180px}}
+
+/* Compact faculty roster, with shared columns and expandable assignment details. */
+.faculty-roster-scroll{max-width:100%;overflow-x:auto;border:1px solid #d9d1c5;border-radius:10px;background:#fff}
+.faculty-roster{min-width:1140px}
+.faculty-roster-heading,.faculty-roster .faculty-unit-item>summary{display:grid;grid-template-columns:minmax(230px,1.7fr) repeat(3,minmax(85px,.65fr)) minmax(110px,.85fr) minmax(130px,1fr) minmax(155px,1.1fr);gap:0;align-items:stretch}
+.faculty-roster-heading{background:#e7dfd2;color:#283222;font-weight:750;font-size:.78rem}
+.faculty-roster-heading>span{padding:12px;border-right:1px solid #d9d1c5}
+.faculty-roster .faculty-unit-item{border:0;border-bottom:1px solid #ded7cc;border-radius:0;margin:0;overflow:visible}
+.faculty-roster .faculty-unit-item:last-child{border-bottom:0}
+.faculty-roster .faculty-unit-item>summary{padding:0;position:relative;list-style:none}
+.faculty-roster .faculty-unit-item>summary::before{content:none}
+.faculty-roster .faculty-unit-item>summary>span{padding:12px;border-right:1px solid #e5dfd6;text-align:right;font-size:.94rem;align-content:center}
+.faculty-roster .faculty-unit-item>summary>.faculty-unit-name{text-align:left;font-size:.95rem;font-weight:700}
+.faculty-roster .faculty-unit-name::before{content:'+';display:inline-block;color:#990000;width:22px;font-size:1.1rem}
+.faculty-roster .faculty-unit-item[open] .faculty-unit-name::before{content:'−'}
+.faculty-roster .faculty-unit-item:nth-child(odd)>summary{background:#f8f5ee}
+.faculty-roster .faculty-unit-item[open]>summary{background:#eee6d8;box-shadow:inset 4px 0 #990000}
+.faculty-roster .faculty-unit-item>summary:hover{background:#f1ece2}
+.faculty-roster .faculty-unit-body{padding:16px;background:#fffcf7;border-top:1px solid #d9d1c5}
+.roster-warning{display:block;color:#865b16;font-size:.72rem;margin:3px 0 0 22px;font-weight:500}
+.faculty-roster .faculty-unit-body table{min-width:1200px}
+.faculty-roster-band{padding:10px 14px;background:#183b50;color:white;font-weight:750;border-top:2px solid white;font-size:.95rem}
+.faculty-roster-heading button{width:100%;height:100%;border:0;background:transparent;color:inherit;font:inherit;font-weight:750;text-align:left;padding:12px;cursor:pointer}
+.faculty-roster-heading>span{padding:0}
+.faculty-roster-heading button:hover{background:#d9cebc}
+.faculty-roster-heading button:focus-visible{outline:3px solid #990000;outline-offset:-3px}
+.faculty-pdf-options{margin:12px 0 18px;padding:12px 16px;border:1px solid #d9d1c5;border-radius:8px;background:#fff}.faculty-pdf-options summary{font-weight:700;cursor:pointer}.faculty-pdf-options fieldset{border:0;padding:12px 0;margin:0}.faculty-pdf-options label{display:inline-flex;gap:7px;align-items:center;margin:6px 16px 6px 0}.faculty-pdf-options input{width:18px;height:18px}.faculty-pdf-options button{padding:10px 16px;cursor:pointer}
+.combined-program-summary{margin-top:24px}.combined-program-summary>h2{font-size:1.5rem;margin:0 0 8px}.combined-program-summary>p{margin:0 0 14px}
+
+.faculty-unit-body .course-annotation{display:block;color:#087b79;font-size:.8rem;font-weight:700;margin-top:4px}
+</style>
 </head>
 <body>
   <header>
@@ -1391,6 +1436,7 @@
           <a href="#revenueTitle">Revenue</a>
           <a href="#facilitiesTitle">Facilities</a>
           <a href="#capacityTitle">Capacity</a>
+          <a href="#facultyUnitsTitle">Faculty units</a>
           <a href="#programTitle">Programs</a>
           <a href="#trendTitle">Trends</a>
           <a href="#sectionsTitle">All Sections</a>
@@ -1548,6 +1594,18 @@
       <div class="collapsible-content">
         <div class="cards-grid" id="capacityCards"></div>
       </div>
+    </details>
+
+    <details class="collapsible-section" aria-labelledby="facultyUnitsTitle" id="facultyUnitsSection">
+      <summary><div class="section-head"><div><h2 id="facultyUnitsTitle">Faculty units</h2><p>Fall 2026 faculty roster. Compare totals across rows; expand a name to see courses and allocations.</p></div><span class="collapse-control" aria-hidden="true"></span></div></summary>
+      <div class="collapsible-content"><div class="faculty-units-panel">
+        
+        
+        
+        <div class="faculty-unit-tools"><label for="facultyUnitsSearch">Find faculty</label><input id="facultyUnitsSearch" type="search" placeholder="Search faculty name"><span id="facultyUnitsCount" role="status"></span></div>
+        <details class="faculty-pdf-options"><summary>Print / Save faculty PDF</summary><fieldset><legend>Faculty categories</legend><label><input type="checkbox" id="facultyPdfAll" checked> All faculty</label><span id="facultyPdfCategories"></span></fieldset><label><input type="checkbox" id="facultyPdfCourses"> Include course and section details</label><p class="faculty-unit-note">Exports all faculty in the selected categories, regardless of the name search. Uses the current column sort.</p><button type="button" id="facultyPdfCreate">Open print-ready report</button><p id="facultyPdfStatus" role="status"></p></details>
+        <div id="facultyUnitsList"></div>
+      </div></div>
     </details>
 
     <details class="collapsible-section" open aria-labelledby="programTitle">
@@ -2880,6 +2938,153 @@
 <dialog id="enrollmentTrendDialog" aria-labelledby="expandedTrendTitle"><div class="trend-dialog-head"><h2 id="expandedTrendTitle">Enrollment Trend Chart</h2><button type="button" id="closeEnrollmentTrend">Close chart ✕</button></div><p id="expandedTrendScope"></p><div id="expandedTrendContent"></div></dialog>
 <script>
 (function(){const panel=document.getElementById('enrollmentTrendPanel'),home=document.createComment('trend chart position'),dialog=document.getElementById('enrollmentTrendDialog'),open=document.getElementById('expandEnrollmentTrend');panel.before(home);open.onclick=()=>{document.getElementById('expandedTrendScope').textContent='Program: '+document.getElementById('programFilter').selectedOptions[0].textContent;document.getElementById('expandedTrendContent').append(panel);dialog.showModal();document.getElementById('closeEnrollmentTrend').focus()};document.getElementById('closeEnrollmentTrend').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{home.after(panel);open.focus()})})();
-</script></body>
+</script><script>
+    function facultyUnitsEscape(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    const facultyHybridPairs = [];
+    for (const item of dashboardData.sections) {
+      const match=String(item.note||'').match(/paired with section\s+(\d+)/i);
+      if(!match)continue;
+      const pair=[String(item.section),match[1]].sort();
+      if(!facultyHybridPairs.some(existing=>existing.join('|')===pair.join('|')))facultyHybridPairs.push(pair);
+    }
+    function courseAnnotation(item) { return String(item.note || ''); }
+
+    function facultyHybridPair(item) { return facultyHybridPairs.find(pair=>pair.includes(String(item.section))); }
+    function facultyUnitRows(sections = dashboardData.sections) {
+      const groups = new Map(), seen = new Set();
+      for (const item of sections) {
+        if (/cancelled|canceled|cross-listed/i.test(String(item.note || ''))) continue;
+        const key = String(item.section);
+        if (seen.has(key)) continue;
+        seen.add(key);
+        const names = [...new Set(String(item.instructor || 'TBD').split(/\s*(?:,|;| & | and )\s*/).map(n=>n.trim()).filter(Boolean))];
+        if (!names.length) names.push('TBD');
+        const published = window.sectionCredits?.[key];
+        const units = typeof published === 'number' && Number.isFinite(published) && published >= 0 ? published : null;
+        for (const rawName of names) {
+          const name = /^(TBD|TBA|staff|unknown)$/i.test(rawName) ? 'Instructor not assigned' : rawName;
+          if (!groups.has(name)) groups.set(name,{name,rows:[],units:0,students:0,unknown:0,creditHours:0,metricUnits:0,metricUnknown:0});
+          const group = groups.get(name);
+          const hybridPair = facultyHybridPair(item);
+          const completePair = hybridPair && hybridPair.every(id=>sections.some(row=>String(row.section)===id && !/cancelled|canceled|cross-listed/i.test(String(row.note||''))));
+          const hybridShare = completePair ? 2 : 1;
+          const allocated = units === null ? null : units / names.length / hybridShare;
+          const validEnrollment = typeof item.enrolled === 'number' && Number.isFinite(item.enrolled) && item.enrolled >= 0;
+          const creditHours = allocated !== null && validEnrollment ? units / names.length * item.enrolled : null;
+          group.rows.push({item,units,allocated,names,creditHours,hybridPair,hybridShare});
+          if (creditHours === null) group.metricUnknown++;
+          else { group.creditHours += creditHours; group.metricUnits += allocated; }
+          if (allocated === null) group.unknown++; else group.units += allocated;
+          if (typeof item.enrolled === 'number' && Number.isFinite(item.enrolled)) group.students += item.enrolled;
+        }
+      }
+      return [...groups.values()].sort((a,b)=>{
+        if(a.name==='Instructor not assigned') return 1;
+        if(b.name==='Instructor not assigned') return -1;
+        return a.name.split(' ').at(-1).localeCompare(b.name.split(' ').at(-1)) || a.name.localeCompare(b.name);
+      });
+    }
+    const facultyRosterCategories = {
+      'FT': ['Tamim Ahmed','John Bruneau','Stephen Child','Grant Delgatty','Patrick Dent','Yihyun Lim','Matthew Manos','Thanassis Rikakis','Aaron Siegel','SeoYoon Sung','Chris Swain','Doug Thomas','Davina Wolter'],
+      'FTE': ['Carsten Becker','Thomas Dadourian','Keanan Duffty','Michael Kanazawa','Kia McCormick','Tina Sharkey','Olamiposi Somoye','Safir Bellali'],
+      'PT faculty': ['Adam Hughes','Jake Spurlock','Eric Quick','Armine Lulejian','Douglas Hewitt','Sreejesh Moolayadukkam','Monica Pa Moye']
+    };
+    function facultyRosterCategory(name) {
+      return Object.keys(facultyRosterCategories).find(k=>facultyRosterCategories[k].includes(name)) || 'Not categorized';
+    }
+    const FACULTY_TUITION_PER_UNIT = 2539;
+    let facultyRosterSort = {key:'name',direction:1};
+    function facultyRosterValue(g,key) {
+      if(key==='sections') return g.rows.length;
+      if(key==='ratio') return g.metricUnits>0?g.creditHours/g.metricUnits:null;
+      if(key==='tuition') return g.creditHours*FACULTY_TUITION_PER_UNIT;
+      return g[key];
+    }
+    function facultyRosterCompare(a,b) {
+      const av=facultyRosterValue(a,facultyRosterSort.key),bv=facultyRosterValue(b,facultyRosterSort.key);
+      if(av===null && bv!==null)return 1;
+      if(bv===null && av!==null)return -1;
+      const compare=typeof av==='number'?av-bv:String(av??'').localeCompare(String(bv??''));
+      return compare*facultyRosterSort.direction || a.name.localeCompare(b.name);
+    }
+    function facultyRosterHeading() {
+      return '<div class="faculty-roster-heading">'+[['name','Faculty · expand for courses'],['units','F26 teaching units'],['students','Total students'],['sections','Sections'],['creditHours','Student credit hours'],['ratio','Student Credit Hours per Teaching-Load Unit'],['tuition','Est. gross tuition value']].map(([key,label])=>{
+        const active=facultyRosterSort.key===key;
+        const state=active?(facultyRosterSort.direction===1?'ascending':'descending'):'unsorted';
+        return `<span><button type="button" data-faculty-sort="${key}" aria-label="${label}: ${state}. Sort ${active&&facultyRosterSort.direction===1?'descending':'ascending'} within each faculty group.">${label} <span aria-hidden="true">${active?(facultyRosterSort.direction===1?'↑':'↓'):'↕'}</span></button></span>`;
+      }).join('')+'</div>';
+    }
+    document.getElementById('facultyUnitsList').addEventListener('click',event=>{
+      const button=event.target.closest('button[data-faculty-sort]');if(!button)return;
+      const key=button.dataset.facultySort;
+      const headings=[...document.querySelectorAll('.faculty-roster-heading')];
+      const heading=button.closest('.faculty-roster-heading');
+      const headingIndex=headings.indexOf(heading);
+      const headingTop=heading.getBoundingClientRect().top;
+      const horizontalScroll=document.querySelector('.faculty-roster-scroll').scrollLeft;
+      const openNames=[...document.querySelectorAll('.faculty-unit-item[open] .faculty-unit-name')].map(e=>e.firstChild.textContent);
+      facultyRosterSort={key,direction:facultyRosterSort.key===key?-facultyRosterSort.direction:1};
+      renderFacultyUnits();
+      for(const item of document.querySelectorAll('.faculty-unit-item'))if(openNames.includes(item.querySelector('.faculty-unit-name').firstChild.textContent))item.open=true;
+      const restoredHeading=document.querySelectorAll('.faculty-roster-heading')[headingIndex];
+      document.querySelector('.faculty-roster-scroll').scrollLeft=horizontalScroll;
+      restoredHeading.querySelector(`[data-faculty-sort="${key}"]`).focus({preventScroll:true});
+      window.scrollBy({top:restoredHeading.getBoundingClientRect().top-headingTop,left:0,behavior:'instant'});
+    });
+    function renderFacultyUnits() {
+      const q = document.getElementById('facultyUnitsSearch').value.trim().toLowerCase();
+      const categoryOrder = [...Object.keys(facultyRosterCategories),'Not categorized'];
+      const groups = facultyUnitRows().filter(g=>g.name.toLowerCase().includes(q)).sort((a,b)=>categoryOrder.indexOf(facultyRosterCategory(a.name))-categoryOrder.indexOf(facultyRosterCategory(b.name)) || facultyRosterCompare(a,b));
+      const esc = facultyUnitsEscape, fmt = n=>n.toLocaleString('en-US',{maximumFractionDigits:2});
+      const money = n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+      const totalLabel = g=>`${fmt(g.units)} ${g.unknown ? 'known ' : ''}teaching units${g.unknown ? ' + '+g.unknown+' unverified assignment(s)' : ''}`;
+      const metrics = (hours,units,partial=false)=>`<div class="faculty-metric-grid">
+        <div><span>Student credit hours${partial?' · known subtotal':''}</span><strong>${fmt(hours)}</strong></div>
+        <div><span>Student Credit Hours per Teaching-Load Unit${partial?' · verified rows':''}</span><strong>${units>0?fmt(hours/units):'N/A'}</strong></div>
+        <div><span>Estimated gross tuition value${partial?' · known subtotal':''}</span><strong>${money(hours*FACULTY_TUITION_PER_UNIT)}</strong></div>
+      </div>`;
+      document.getElementById('facultyUnitsCount').textContent = `${groups.length} faculty / assignment groups`;
+      document.getElementById('facultyUnitsList').innerHTML = groups.length ? '<div class="faculty-roster-scroll" tabindex="0" aria-label="Faculty roster; scroll horizontally for all columns"><div class="faculty-roster">' + groups.map((g,i)=>`${i===0||facultyRosterCategory(groups[i-1].name)!==facultyRosterCategory(g.name)?`${facultyRosterHeading()}<div class="faculty-roster-band">${esc(facultyRosterCategory(g.name))}</div>`:''}<details class="faculty-unit-item"><summary><span class="faculty-unit-name">${esc(g.name)}${g.unknown||g.metricUnknown?'<small class="roster-warning">Partial · unverified assignments</small>':''}</span><span aria-label="Teaching units">${fmt(g.units)}${g.unknown?'*':''}</span><span aria-label="Total students">${fmt(g.students)}</span><span aria-label="Sections">${g.rows.length}</span><span aria-label="Student credit hours">${fmt(g.creditHours)}${g.metricUnknown?'*':''}</span><span aria-label="Student Credit Hours per Teaching-Load Unit">${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</span><span aria-label="Estimated gross tuition value">${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</span></summary><div class="faculty-unit-body">
+        ${g.metricUnknown?`<p class="faculty-unit-note">${g.metricUnknown} assignment(s) excluded from credit-hour and tuition subtotals because class units or enrollment are unverified. The ratio uses the same verified assignments.</p>`:''}
+        <div class="table-wrap"><table><caption class="faculty-unit-note">${esc(g.name)} — Fall 2026 assignments. Credit hours and tuition values below reflect this instructor’s allocated share.</caption><thead><tr><th scope="col">Course / class name</th><th scope="col">Section</th><th scope="col">Class units</th><th scope="col">Teaching allocation</th><th scope="col">Teaching units</th><th scope="col">Enrolled students</th><th scope="col">Student credit hours</th><th scope="col">Student Credit Hours per Teaching-Load Unit</th><th scope="col">Estimated gross tuition value</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r.item.course)}${courseAnnotation(r.item)?`<small class="course-annotation">${esc(courseAnnotation(r.item))}</small>`:''}</td><td>${esc(r.item.section)}</td><td>${r.units===null?'Unverified':fmt(r.units)}</td><td>${r.hybridPair?`<small class="course-annotation">Hybrid pair: ${r.hybridPair.join(' + ')} · ${r.hybridShare===2?'½ load per section; pair counts once':'paired section not active'}</small>`:''}${r.names.length>1?`Co-teaching · 1/${r.names.length} share<small class="row-note">${esc(r.names.join(', '))}</small>`:'Sole instructor'}</td><td>${r.allocated===null?'Unverified':fmt(r.allocated)}</td><td>${typeof r.item.enrolled==='number'?fmt(r.item.enrolled):'Unavailable'}</td><td>${r.creditHours===null?'Unverified':fmt(r.creditHours)}</td><td>${r.creditHours!==null&&r.allocated>0?fmt(r.creditHours/r.allocated):'N/A'}</td><td>${r.creditHours===null?'Unverified':money(r.creditHours*FACULTY_TUITION_PER_UNIT)}</td></tr>`).join('')}</tbody><tfoot><tr><th scope="row" colspan="4">${g.unknown||g.metricUnknown?'Known subtotals':'Totals'}</th><td>${fmt(g.units)}${g.unknown?' + unverified':''}</td><td>${fmt(g.students)}</td><td>${fmt(g.creditHours)}</td><td>${g.metricUnits>0?fmt(g.creditHours/g.metricUnits):'N/A'}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}</td></tr></tfoot></table></div></div></details>`).join('') + '</div></div><p class="faculty-unit-note">* Known subtotals only. Expand the faculty row for missing-unit details. Total students counts course enrollments, not unique students.</p>' : '<p>No faculty match your search.</p>';
+    }
+    document.getElementById('facultyUnitsSearch').addEventListener('input',renderFacultyUnits);
+    renderFacultyUnits();
+
+    const facultyPdfCategoryNames = [...Object.keys(facultyRosterCategories),'Not categorized'].filter(category=>facultyUnitRows().some(g=>facultyRosterCategory(g.name)===category));
+    document.getElementById('facultyPdfCategories').innerHTML=facultyPdfCategoryNames.map((category,i)=>`<label><input type="checkbox" data-pdf-category="${i}" checked> ${facultyUnitsEscape(category)}</label>`).join('');
+    document.getElementById('facultyPdfAll').addEventListener('change',event=>{
+      for(const box of document.querySelectorAll('[data-pdf-category]'))box.checked=event.target.checked;
+      event.target.indeterminate=false;
+    });
+    document.getElementById('facultyPdfCategories').addEventListener('change',()=>{
+      const boxes=[...document.querySelectorAll('[data-pdf-category]')],count=boxes.filter(b=>b.checked).length,all=document.getElementById('facultyPdfAll');
+      all.checked=count===boxes.length;all.indeterminate=count>0&&count<boxes.length;
+    });
+    function facultyPdfReport(categories,includeCourses) {
+      const esc=facultyUnitsEscape,fmt=n=>n.toLocaleString('en-US',{maximumFractionDigits:2}),money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+      const ratio=(hours,units)=>units>0?fmt(hours/units):'N/A';
+      const groups=facultyUnitRows().filter(g=>categories.includes(facultyRosterCategory(g.name)));
+      const headings='<tr><th>Faculty</th><th>Teaching units</th><th>Total students</th><th>Sections</th><th>Student credit hours</th><th>Student Credit Hours per Teaching-Load Unit</th><th>Est. gross tuition value</th></tr>';
+      const content=categories.map(category=>{
+        const rows=groups.filter(g=>facultyRosterCategory(g.name)===category).sort(facultyRosterCompare);if(!rows.length)return '';
+        return `<h2>${esc(category)}</h2><table><thead>${headings}</thead><tbody>${rows.map(g=>`<tr><th scope="row">${esc(g.name)}</th><td>${fmt(g.units)}${g.unknown?'*':''}</td><td>${fmt(g.students)}</td><td>${g.rows.length}</td><td>${fmt(g.creditHours)}${g.metricUnknown?'*':''}</td><td>${ratio(g.creditHours,g.metricUnits)}</td><td>${money(g.creditHours*FACULTY_TUITION_PER_UNIT)}${g.metricUnknown?'*':''}</td></tr>`).join('')}</tbody></table>${includeCourses?rows.map(g=>`<h3>${esc(g.name)} — course details</h3><table><thead><tr><th>Course / section</th><th>Allocation</th><th>Class units</th><th>Teaching units</th><th>Enrolled</th><th>Attributed credit hours</th><th>Est. tuition value</th></tr></thead><tbody>${g.rows.map(r=>`<tr><td>${esc(r.item.course)} · ${esc(r.item.section)}<small>${esc(courseAnnotation(r.item))}</small></td><td>${r.names.length>1?'Co-teaching: '+esc(r.names.join(', ')):'Sole instructor'}${r.hybridPair?'<small>Hybrid pair '+r.hybridPair.join(' + ')+' · pair counts once</small>':''}</td><td>${r.units===null?'Unverified':fmt(r.units)}</td><td>${r.allocated===null?'Unverified':fmt(r.allocated)}</td><td>${typeof r.item.enrolled==='number'?fmt(r.item.enrolled):'Unavailable'}</td><td>${r.creditHours===null?'Unverified':fmt(r.creditHours)}</td><td>${r.creditHours===null?'Unverified':money(r.creditHours*FACULTY_TUITION_PER_UNIT)}</td></tr>`).join('')}</tbody></table>`).join(''):''}`;
+      }).join('');
+      return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>IYA Fall 2026 — Faculty Units</title><style>@page{size:landscape;margin:12mm}*{box-sizing:border-box}body{font:12px Arial,sans-serif;color:#182b38;margin:24px}h1{font-size:24px;margin-bottom:6px}h2{font-size:17px;background:#193c50;color:white;padding:9px;print-color-adjust:exact}h3{font-size:14px;margin-top:22px}table{border-collapse:collapse;width:100%;table-layout:fixed;margin:12px 0 20px}th,td{border:1px solid #ccc;padding:7px;text-align:right;overflow-wrap:anywhere}th:first-child,td:first-child{text-align:left;width:26%}thead th{background:#eee8dc;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid}h2,h3{break-after:avoid}small{display:block;font-size:10px;margin-top:4px}p{line-height:1.5}.tools{padding:12px;background:#f5f1e9;margin-bottom:20px}button{padding:10px;cursor:pointer}@media print{.tools{display:none}body{margin:0}}</style></head><body><div class="tools"><button onclick="window.print()">Print / Save PDF</button> Choose “Save as PDF” in the print dialog. Landscape layout recommended.</div><h1>USC Iovine and Young Academy — Faculty Units</h1><p>Fall 2026 · ${esc(categories.join(' / '))}<br>Enrollment snapshot: ${esc(dashboardData.currentSnapshot||'Current dashboard data')}<br>Prepared: ${esc(new Date().toLocaleString('en-US',{timeZone:'America/Los_Angeles',timeZoneName:'short'}))}</p>${content}<p>* Known subtotals; unverified assignments excluded where applicable. Total students represents course enrollments, not unique students. Hybrid pairs count once toward teaching load; co-teaching allocations are split equally. Estimated tuition value uses $2,539 per credit unit and is a planning estimate, not actual revenue collected.</p></body></html>`;
+    }
+    document.getElementById('facultyPdfCreate').addEventListener('click',()=>{
+      const selected=[...document.querySelectorAll('[data-pdf-category]:checked')].map(box=>facultyPdfCategoryNames[Number(box.dataset.pdfCategory)]);
+      const status=document.getElementById('facultyPdfStatus');
+      if(!selected.length){status.textContent='Select at least one faculty category.';return;}
+      const report=window.open('','_blank');
+      if(!report){status.textContent='Allow pop-ups for this dashboard to open the print-ready report.';return;}
+      report.opener=null;report.document.open();report.document.write(facultyPdfReport(selected,document.getElementById('facultyPdfCourses').checked));report.document.close();
+      status.textContent='Report opened. Select Print / Save PDF in the report.';
+    });
+
+</script>
+</body>
 </html>
-<script async id="netlify-rum-container" src="/.netlify/scripts/rum" data-netlify-rum-site-id="9ba97f28-0a27-4e86-be49-e2d9ad2efae8" data-netlify-deploy-branch="main" data-netlify-deploy-context="production" data-netlify-cwv-token="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaXRlX2lkIjoiOWJhOTdmMjgtMGEyNy00ZTg2LWJlNDktZTJkOWFkMmVmYWU4IiwiYWNjb3VudF9pZCI6IjZhNTZiNjA0ZjIwYzA2NzY4YWFkYzA3NCIsImRlcGxveV9pZCI6IjZiMDA4ZThiNjdkZGZlMTBlNDM4ZWM4YSIsImlzcyI6Im5ldGxpZnkifQ.jlmtIHZ0PO7p0_PBLT9z7HZv8IZWcHEemixtbUD1RkY"></script>
+
