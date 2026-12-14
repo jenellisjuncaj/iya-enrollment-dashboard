@@ -1,6 +1,6 @@
 window.dashboardData = {
       "title": "USC Iovine and Young Academy Enrollment and Capacity Tracker",
-      "currentSnapshot": "November 20, 2026 - 10:16 AM PT (PST) ACAD + IDSN + PRIN update",
+      "currentSnapshot": "December 14, 2026 - 7:00 AM PT (PST) ACAD + IDSN + PRIN update",
       "baselineSnapshot": "July 28, 2026",
       "lowThreshold": 50,
       "nearThreshold": 80,
@@ -774,15 +774,6 @@ window.dashboardData = {
             {
                   "program": "Undergraduate ACAD",
                   "course": "ACAD 490x Directed Research",
-                  "section": "10296",
-                  "instructor": "Stephen Child",
-                  "enrolled": 0,
-                  "capacity": 1,
-                  "waitlisted": 0
-            },
-            {
-                  "program": "Undergraduate ACAD",
-                  "course": "ACAD 490x Directed Research",
                   "section": "10297",
                   "instructor": "Patrick Dent",
                   "enrolled": 1,
@@ -857,7 +848,7 @@ window.dashboardData = {
                   "course": "IDSN 518 Innovation Practicum",
                   "section": "34099",
                   "instructor": "Patrick Dent",
-                  "enrolled": 2,
+                  "enrolled": 3,
                   "capacity": 20,
                   "waitlisted": 0
             },
@@ -868,15 +859,6 @@ window.dashboardData = {
                   "instructor": "Patrick Dent",
                   "enrolled": 0,
                   "capacity": 10,
-                  "waitlisted": 0
-            },
-            {
-                  "program": "Undergraduate ACAD",
-                  "course": "ACAD 418 Innovation Practicum",
-                  "section": "10261",
-                  "instructor": "Patrick Dent",
-                  "enrolled": 0,
-                  "capacity": 1,
                   "waitlisted": 0
             },
             {
@@ -905,9 +887,25 @@ window.dashboardData = {
                   "enrolled": 3,
                   "capacity": 3,
                   "waitlisted": 0
+            },
+            {
+                  "program": "Graduate IDSN",
+                  "course": "IDSN 518 Innovation Practicum",
+                  "section": "34095",
+                  "instructor": "Patrick Dent",
+                  "enrolled": 2,
+                  "capacity": 3,
+                  "waitlisted": 0
             }
       ],
       "trendLog": [
+            {
+                  "date": "12/14/2026 AM",
+                  "course": "IDSN 518 Innovation Practicum",
+                  "section": "34099",
+                  "previous": 2,
+                  "current": 3
+            },
             {
                   "date": "11/18/2026 PM",
                   "course": "ACAD 274 Designing Interactive Data Systems",
@@ -7017,9 +7015,17 @@ window.dashboardData = {
                   "dropped": 0,
                   "fullSections": 31,
                   "notes": "Automated USC SOC refresh; 0 sections changed enrollment (+0/-0 seats)."
+            },
+            {
+                  "date": "December 14, 2026",
+                  "snapshot": "Morning update - 7:00 AM PT (PST)",
+                  "added": 1,
+                  "dropped": 0,
+                  "fullSections": 31,
+                  "notes": "Automated USC SOC refresh; 1 sections changed enrollment (+1/-0 seats)."
             }
       ],
-      "netChangeLabel": "11/20/26 morning PT from 11/20 morning"
+      "netChangeLabel": "12/14/26 morning PT from 11/20 morning"
 };
 
 window.sectionCredits = {
