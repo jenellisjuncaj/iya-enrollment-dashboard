@@ -1,6 +1,6 @@
 window.dashboardData = {
       "title": "USC Iovine and Young Academy Enrollment and Capacity Tracker",
-      "currentSnapshot": "December 14, 2026 - 7:00 AM PT (PST) ACAD + IDSN + PRIN update",
+      "currentSnapshot": "December 16, 2026 - 7:17 AM PT (PST) ACAD + IDSN + PRIN update",
       "baselineSnapshot": "July 28, 2026",
       "lowThreshold": 50,
       "nearThreshold": 80,
@@ -7023,9 +7023,17 @@ window.dashboardData = {
                   "dropped": 0,
                   "fullSections": 31,
                   "notes": "Automated USC SOC refresh; 1 sections changed enrollment (+1/-0 seats)."
+            },
+            {
+                  "date": "December 16, 2026",
+                  "snapshot": "Morning update - 7:17 AM PT (PST)",
+                  "added": 0,
+                  "dropped": 0,
+                  "fullSections": 31,
+                  "notes": "Automated USC SOC refresh; 0 sections changed enrollment (+0/-0 seats)."
             }
       ],
-      "netChangeLabel": "12/14/26 morning PT from 11/20 morning"
+      "netChangeLabel": "12/16/26 morning PT from 12/14 morning"
 };
 
 window.sectionCredits = {
